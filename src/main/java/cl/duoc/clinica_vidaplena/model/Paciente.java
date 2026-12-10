@@ -7,15 +7,15 @@ public abstract class Paciente {
     private String apellidoPaciente;
     private int anioNacimiento;
     private double pesoKg;
-    private String prevision;
+    private String tipoAtencion; // Consulta, Procedimiento o Cirugía
     private String estadoAtencion;
 
-    protected Paciente(String nombrePaciente, String apellidoPaciente, int anioNacimiento, double pesoKg, String prevision) {
+    protected Paciente(String nombrePaciente, String apellidoPaciente, int anioNacimiento, double pesoKg, String tipoAtencion) {
         setNombrePaciente(nombrePaciente);
         setApellidoPaciente(apellidoPaciente);
         setAnioNacimiento(anioNacimiento);
         setPesoKg(pesoKg);
-        setPrevision(prevision);
+        setTipoAtencion(tipoAtencion);
         this.estadoAtencion = "Admitido";
     }
 
@@ -78,19 +78,19 @@ public abstract class Paciente {
         this.pesoKg = pesoKg;
     }
 
-    public String getPrevision() {
-        return prevision;
+    public String getTipoAtencion() {
+        return tipoAtencion;
     }
 
-    public void setPrevision(String prevision) {
-        if (prevision == null || prevision.isBlank()) {
-            throw new IllegalArgumentException("La previsión de salud no puede estar vacía.");
+    public void setTipoAtencion(String tipoAtencion) {
+        if (tipoAtencion == null || tipoAtencion.isBlank()) {
+            throw new IllegalArgumentException("El tipo de atención no puede estar vacío.");
         }
-        String tipo = prevision.trim().toLowerCase();
-        if (!tipo.equals("fonasa") && !tipo.equals("isapre") && !tipo.equals("particular")) {
-            throw new IllegalArgumentException("La previsión debe ser Fonasa, Isapre o Particular.");
+        String tipo = tipoAtencion.trim().toLowerCase();
+        if (!tipo.equals("consulta") && !tipo.equals("procedimiento") && !tipo.equals("cirugia") && !tipo.equals("cirugía")) {
+            throw new IllegalArgumentException("El tipo de atención debe ser Consulta, Procedimiento o Cirugía.");
         }
-        this.prevision = prevision.trim();
+        this.tipoAtencion = tipoAtencion.trim();
     }
 
     public String getEstadoAtencion() {
@@ -103,21 +103,17 @@ public abstract class Paciente {
         }
         this.estadoAtencion = estadoAtencion.trim();
     }
-
-    protected double calcularTarifaBaseConPrevision() {
-        double tarifaBase = 45000.0;
-        String tipoPrevision = prevision.toLowerCase();
-
-        if (tipoPrevision.equals("isapre")) {
-            tarifaBase += 12000.0;
-        } else if (tipoPrevision.equals("particular")) {
-            tarifaBase -= 10000.0;
+    protected double aplicarMultiplicadorAtencion(double subtotal) {
+        String tipo = tipoAtencion.toLowerCase();
+        if (tipo.equals("procedimiento")) {
+            return subtotal * 2.0;
+        } else if (tipo.equals("cirugia") || tipo.equals("cirugía")) {
+            return subtotal * 2.5;
         }
-        return tarifaBase;
+        return subtotal;
     }
 
-    public abstract String getModalidadAtencion();
+    public abstract String getPrevision();
 
     public abstract double calcularCostoEstimado();
 }
-

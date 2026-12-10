@@ -1,16 +1,148 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="cl.duoc.clinica_vidaplena.controller.HelloController">
+<VBox prefHeight="620" prefWidth="1120" spacing="12" style="-fx-font-size: 13px;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.clinica_vidaplena.controller.MainController">
     <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+        <Insets bottom="16" left="16" right="16" top="16" />
     </padding>
+    <children>
+        <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Clínica VidaPlena — Gestión de Ingresos y Atención Médica" />
+        <HBox spacing="16" VBox.vgrow="ALWAYS">
+            <children>
+                <VBox minWidth="350" prefWidth="350" spacing="8">
+                    <children>
+                        <Label style="-fx-font-weight: bold;" text="Datos generales del paciente" />
+                        <GridPane hgap="10" vgap="6">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="125" />
+                                <ColumnConstraints hgrow="ALWAYS" />
+                            </columnConstraints>
+                            <children>
+                                <Label text="Previsión" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                <ComboBox fx:id="cbPrevision" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
+                                <Label text="Código Ficha" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <TextField fx:id="txtCodigoFicha" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                <Label text="Nombre" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                <TextField fx:id="txtNombrePaciente" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                                <Label text="Apellido" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                <TextField fx:id="txtApellidoPaciente" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                                <Label text="Año Nacimiento" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                <TextField fx:id="txtAnioNacimiento" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                                <Label text="Peso (kg)" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                                <TextField fx:id="txtPesoKg" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+                                <Label text="Tipo Atención" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                                <ComboBox fx:id="cbTipoAtencion" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+
+                                <Label text="Estado Atención" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                                <ComboBox fx:id="cbEstadoAtencion" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                            </children>
+                            <rowConstraints>
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
+                            </rowConstraints>
+                        </GridPane>
+
+                        <Separator />
+                        <Label style="-fx-font-weight: bold;" text="Datos según previsión" />
+                        <GridPane hgap="10" vgap="6">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="125" />
+                                <ColumnConstraints hgrow="ALWAYS" />
+                            </columnConstraints>
+                            <children>
+                                <Label text="Tramo Fonasa" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                <TextField fx:id="txtTramoFonasa" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                <Label text="Nombre Isapre" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <TextField fx:id="txtNombreIsapre" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                            </children>
+                            <rowConstraints>
+                                <RowConstraints />
+                                <RowConstraints />
+                            </rowConstraints>
+                        </GridPane>
+
+                        <Separator />
+                        <Label style="-fx-font-weight: bold;" text="Datos clínicos y hospitalización" />
+                        <GridPane hgap="10" vgap="6">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="125" />
+                                <ColumnConstraints hgrow="ALWAYS" />
+                            </columnConstraints>
+                            <children>
+                                <Label text="Días Hosp. (0-30)" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                <TextField fx:id="txtDiasHospitalizacion" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                <Label text="Nivel Urgencia" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <ComboBox fx:id="cbNivelUrgencia" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                            </children>
+                            <rowConstraints>
+                                <RowConstraints />
+                                <RowConstraints />
+                            </rowConstraints>
+                        </GridPane>
+                        <CheckBox fx:id="chkHospitalizado" text="Paciente hospitalizado" />
+
+                        <Separator />
+                        <HBox spacing="8">
+                            <children>
+                                <Button fx:id="btnRegistrar" defaultButton="true" onAction="#onRegistrar" prefWidth="140" text="Registrar" />
+                                <Button fx:id="btnCancelar" onAction="#onCancelar" text="Cancelar edición" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <VBox spacing="8" HBox.hgrow="ALWAYS">
+                    <children>
+                        <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colCodigoFicha" prefWidth="85" text="Ficha" />
+                                <TableColumn fx:id="colPrevision" prefWidth="80" text="Previsión" />
+                                <TableColumn fx:id="colNombreCompleto" prefWidth="160" text="Paciente" />
+                                <TableColumn fx:id="colAnioNacimiento" prefWidth="70" text="Año Nac." />
+                                <TableColumn fx:id="colPesoKg" prefWidth="75" text="Peso (kg)" />
+                                <TableColumn fx:id="colTipoAtencion" prefWidth="110" text="Atención" />
+                                <TableColumn fx:id="colEstadoAtencion" prefWidth="120" text="Estado" />
+                                <TableColumn fx:id="colCosto" prefWidth="120" text="Costo Estimado" />
+                            </columns>
+                        </TableView>
+                        <HBox spacing="8">
+                            <children>
+                                <Button onAction="#onEditar" text="Editar" />
+                                <Button onAction="#onEliminar" text="Eliminar" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+        <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true" />
+    </children>
 </VBox>
