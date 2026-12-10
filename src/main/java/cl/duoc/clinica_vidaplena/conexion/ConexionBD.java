@@ -10,7 +10,7 @@ import java.sql.SQLException;
  */
 public class ConexionBD {
 
-    private static final String URL = "jdbc:mysql://localhost:3306/vidaplena";
+    private static final String URL = "jdbc:mysql://localhost:3306/clinica_vidaplena";
     private static final String USUARIO = "root";
     private static final String CLAVE = "";
 
