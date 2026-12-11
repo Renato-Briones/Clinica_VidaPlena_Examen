@@ -9,6 +9,11 @@ public abstract class Paciente {
     private double pesoKg;
     private String tipoAtencion; // Consulta, Procedimiento o Cirugía
     private String estadoAtencion;
+    private String nomResponsable;
+    private String apeResponsable;
+    private String rutResponsable;
+    private int telefonoResponsable;
+
 
     protected Paciente(String nombrePaciente, String apellidoPaciente, int anioNacimiento, double pesoKg, String tipoAtencion) {
         setNombrePaciente(nombrePaciente);
@@ -111,6 +116,50 @@ public abstract class Paciente {
             return subtotal * 2.5;
         }
         return subtotal;
+    }
+
+    public String getNomResponsable() {
+        return nomResponsable;
+    }
+
+    public void setNomResponsable(String nomResponsable) {
+        if (nomResponsable == null || nomResponsable.isBlank()) {
+            throw new IllegalArgumentException("El nombre del responsable no puede estar vacío.");
+        }
+        this.nomResponsable = nomResponsable;
+    }
+
+    public String getApeResponsable() {
+        return apeResponsable;
+    }
+
+    public void setApeResponsable(String apeResponsable) {
+        if (nomResponsable == null || nomResponsable.isBlank()) {
+            throw new IllegalArgumentException("El apellido del responsable no puede estar vacío.");
+        }
+        this.apeResponsable = apeResponsable;
+    }
+
+    public String getRutResponsable() {
+        return rutResponsable;
+    }
+
+    public void setRutResponsable(String rutResponsable) {
+        if (nomResponsable == null || nomResponsable.isBlank()) {
+            throw new IllegalArgumentException("El rut del responsable no puede estar vacío.");
+        }
+        this.rutResponsable = rutResponsable;
+    }
+
+    public int getTelefonoResponsable() {
+        return telefonoResponsable;
+    }
+
+    public void setTelefonoResponsable(int telefonoResponsable) {
+        if (String.valueOf(telefonoResponsable).length() > 9) {
+            throw new IllegalArgumentException("El teléfono debe tener 9 dígitos.");
+        }
+        this.telefonoResponsable = telefonoResponsable;
     }
 
     public abstract String getPrevision();
