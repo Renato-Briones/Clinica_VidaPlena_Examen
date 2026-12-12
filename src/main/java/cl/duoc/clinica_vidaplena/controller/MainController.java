@@ -256,6 +256,9 @@ public class MainController {
         int diasHosp = leerEntero(txtDiasHospitalizacion.getText(), "Días de hospitalización: debe ser un número entero.");
         String nivelUrgencia = cbNivelUrgencia.getValue();
         boolean hospitalizado = chkHospitalizado.isSelected();
+        String nomResponsable = txtNomResponsable.getText();
+        String rutResponsable = txtRutResponsable.getText();
+        int telefonoResponsable = leerEntero(txtTelefonoResponsable.getText(), "Telefono: debe ser un número entero.");
 
         Paciente paciente;
         if (Fonasa.PREVISION.equals(prevision)) {
