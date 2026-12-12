@@ -90,7 +90,6 @@ public class MainController {
         colCosto.setCellValueFactory(c ->
                 new SimpleStringProperty(formatearCosto(c.getValue().calcularCostoEstimado())));
 
-
         tabla.setPlaceholder(new Label("No hay pacientes registrados para mostrar."));
 
         limpiarFormulario();
@@ -203,9 +202,7 @@ public class MainController {
         }
     }
 
-    // ---------------------------------------------------------------- apoyo
 
-    /** Vuelve a leer todos los registros desde el almacenamiento y los muestra en la tabla. */
     private void cargarTabla() {
         if (!hayDao()) {
             tabla.getItems().clear();
@@ -227,7 +224,7 @@ public class MainController {
         return true;
     }
 
-    /** Verifica la restricción R3: máximo 10 pacientes no egresados simultáneamente. */
+
     private void validarCupoMaximoSimultaneo() throws PersistenciaException {
         List<Paciente> actuales = dao.obtenerTodos();
         long activos = actuales.stream()
@@ -252,6 +249,9 @@ public class MainController {
         String tipoAtencion = cbTipoAtencion.getValue();
         int diasHosp = leerEntero(txtDiasHospitalizacion.getText(), "Días de hospitalización: debe ser un número entero.");
         String nivelUrgencia = cbNivelUrgencia.getValue();
+        if (nivelUrgencia == null || nivelUrgencia.isBlank()) {
+            throw new IllegalArgumentException("Selecciona el nivel de urgencia.");
+        }
         boolean hospitalizado = chkHospitalizado.isSelected();
         String nomResponsable = txtNomResponsable.getText();
         String rutResponsable = txtRutResponsable.getText();
@@ -298,6 +298,9 @@ public class MainController {
         boolean esIsapre = Isapre.PREVISION.equals(cbPrevision.getValue());
         txtTramoFonasa.setDisable(!esFonasa);
         txtNombreIsapre.setDisable(!esIsapre);
+        if (esIsapre && cbNivelUrgencia.getValue() == null) {
+            cbNivelUrgencia.setValue("Baja");
+        }
     }
 
     private void limpiarFormulario() {
