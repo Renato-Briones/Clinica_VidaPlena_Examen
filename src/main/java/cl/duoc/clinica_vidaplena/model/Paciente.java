@@ -10,7 +10,6 @@ public abstract class Paciente {
     private String tipoAtencion; // Consulta, Procedimiento o Cirugía
     private String estadoAtencion;
     private String nomResponsable;
-    private String apeResponsable;
     private String rutResponsable;
     private int telefonoResponsable;
 
@@ -127,17 +126,6 @@ public abstract class Paciente {
             throw new IllegalArgumentException("El nombre del responsable no puede estar vacío.");
         }
         this.nomResponsable = nomResponsable;
-    }
-
-    public String getApeResponsable() {
-        return apeResponsable;
-    }
-
-    public void setApeResponsable(String apeResponsable) {
-        if (nomResponsable == null || nomResponsable.isBlank()) {
-            throw new IllegalArgumentException("El apellido del responsable no puede estar vacío.");
-        }
-        this.apeResponsable = apeResponsable;
     }
 
     public String getRutResponsable() {

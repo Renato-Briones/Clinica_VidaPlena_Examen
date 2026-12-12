@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="710" prefWidth="1220" spacing="10" style="-fx-font-size: 13px;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.clinica_vidaplena.controller.MainController">
+<VBox prefHeight="749.0" prefWidth="1315.0" spacing="10" style="-fx-font-size: 13px;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.clinica_vidaplena.controller.MainController">
     <padding>
         <Insets bottom="14" left="16" right="16" top="14" />
     </padding>
@@ -36,19 +36,19 @@
                                 <ComboBox fx:id="cbPrevision" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
                                 <Label text="Código Ficha" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                                <TextField fx:id="txtCodigoFicha" promptText="ejemplo: CON/PRO/CIRUGIA-01" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                <TextField fx:id="txtCodigoFicha" prefHeight="27.0" prefWidth="242.0" promptText="ej: CONSUL/PROCE/CIRUGIA-01" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
                                 <Label text="Nombre" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                                <TextField fx:id="txtNombrePaciente" promptText="inserte nombre" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                <TextField fx:id="txtNombrePaciente" promptText="Inserte nombre" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
                                 <Label text="Apellido" GridPane.columnIndex="0" GridPane.rowIndex="3" />
-                                <TextField fx:id="txtApellidoPaciente" promptText="inserte apellido" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                <TextField fx:id="txtApellidoPaciente" promptText="Inserte apellido" GridPane.columnIndex="1" GridPane.rowIndex="3" />
 
                                 <Label text="Año Nacimiento" GridPane.columnIndex="0" GridPane.rowIndex="4" />
-                                <TextField fx:id="txtAnioNacimiento" promptText="desde 1920 a 2026" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                <TextField fx:id="txtAnioNacimiento" promptText="Desde 1920 a 2026" GridPane.columnIndex="1" GridPane.rowIndex="4" />
 
                                 <Label text="Peso (kg)" GridPane.columnIndex="0" GridPane.rowIndex="5" />
-                                <TextField fx:id="txtPesoKg" promptText="inserte peso en KG" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                <TextField fx:id="txtPesoKg" promptText="Inserte peso en kg" GridPane.columnIndex="1" GridPane.rowIndex="5" />
 
                                 <Label text="Tipo Atención" GridPane.columnIndex="0" GridPane.rowIndex="6" />
                                 <ComboBox fx:id="cbTipoAtencion" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="6" />
@@ -71,10 +71,10 @@
                             </columnConstraints>
                             <children>
                                 <Label text="RUT Responsable" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                                <TextField fx:id="txtRutResponsable" promptText="ejempllo: 12345678-9" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                <TextField fx:id="txtRutResponsable" promptText="12345678-9" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
                                 <Label text="Nombre Completo" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                                <TextField fx:id="txtNombreResponsable" promptText="inserte nombre del responsable" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                <TextField fx:id="txtNombreResponsable" promptText="Nombre y Apellido" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                             </children>
                             <rowConstraints>
                                 <RowConstraints /><RowConstraints />

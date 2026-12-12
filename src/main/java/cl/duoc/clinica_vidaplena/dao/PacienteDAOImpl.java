@@ -87,7 +87,7 @@ public class PacienteDAOImpl implements PacienteDAO {
 
     @Override
     public void insertar(Paciente paciente) throws PersistenciaException {
-        // Como codigo_ficha es un String (ej: CON-01, PRO-01, CIRUGIA-01), se incluye en el INSERT
+        // Como codigo_ficha es un String (ej: CONSUL-01, PROCE-01, CIRUGIA-01), se incluye en el INSERT
         String sql = """
                 INSERT INTO paciente (codigo_ficha, id_prevision, nombre_paciente, apellido_paciente,
                                       anio_nacimiento, peso_kg, tipo_atencion, estado_atencion,
