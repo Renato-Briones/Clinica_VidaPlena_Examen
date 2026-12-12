@@ -140,7 +140,7 @@
                                 <TableColumn fx:id="colCodigoFicha" prefWidth="80" text="Ficha" />
                                 <TableColumn fx:id="colPrevision" prefWidth="75" text="Previsión" />
                                 <TableColumn fx:id="colNombreCompleto" prefWidth="145" text="Paciente" />
-                                <TableColumn fx:id="colResponsable" prefWidth="155" text="Responsable" />
+                                <TableColumn fx:id="colNomResponsable" prefWidth="155" text="Responsable" />
                                 <TableColumn fx:id="colAnioNacimiento" prefWidth="65" text="Año Nac." />
                                 <TableColumn fx:id="colPesoKg" prefWidth="70" text="Peso (kg)" />
                                 <TableColumn fx:id="colTipoAtencion" prefWidth="100" text="Atención" />

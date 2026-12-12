@@ -89,11 +89,6 @@ public class MainController {
         colTipoAtencion.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTipoAtencion()));
         colEstadoAtencion.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEstadoAtencion()));
         colNomResponsable.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNomResponsable()));
-        colRutResponsable.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getRutResponsable()));
-        colTelefonoResponsable.setCellValueFactory(c -> {
-            int fono = c.getValue().getTelefonoResponsable();
-            return new SimpleStringProperty(fono == 0 ? "" : String.valueOf(fono));
-        });
         colCosto.setCellValueFactory(c ->
                 new SimpleStringProperty(formatearCosto(c.getValue().calcularCostoEstimado())));
 
