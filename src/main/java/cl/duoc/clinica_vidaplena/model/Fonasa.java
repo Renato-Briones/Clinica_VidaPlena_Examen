@@ -11,7 +11,7 @@ public class Fonasa extends Paciente implements Hospitalizable {
     private boolean hospitalizado;
 
     public Fonasa(String nombrePaciente, String apellidoPaciente, int anioNacimiento, double pesoKg,
-                  String tipoAtencion, String tramoFonasa, int diasHospitalizacion, String nivelUrgencia, boolean hospitalizado) {
+                  String tipoAtencion, String tramoFonasa, int diasHospitalizacion, String nivelUrgencia, boolean hospitalizado, String nomResponsable, String rutResponsable, int telefonoResponsable) {
         super(nombrePaciente, apellidoPaciente, anioNacimiento, pesoKg, tipoAtencion);
         setTramoFonasa(tramoFonasa);
         setDiasHospitalizacion(diasHospitalizacion);

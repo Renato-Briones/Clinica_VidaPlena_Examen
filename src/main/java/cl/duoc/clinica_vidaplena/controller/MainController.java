@@ -261,13 +261,13 @@ public class MainController {
         if (Fonasa.PREVISION.equals(prevision)) {
             paciente = new Fonasa(
                     nombre, apellido, anioNacimiento, pesoKg, tipoAtencion,
-                    txtTramoFonasa.getText(), diasHosp, nivelUrgencia, hospitalizado
-            );
+                    txtTramoFonasa.getText(), diasHosp, nivelUrgencia, hospitalizado,
+                    nomResponsable, rutResponsable, telefonoResponsable);
         } else {
             paciente = new Isapre(
                     nombre, apellido, anioNacimiento, pesoKg, tipoAtencion,
-                    txtNombreIsapre.getText(), diasHosp, nivelUrgencia, hospitalizado
-            );
+                    txtNombreIsapre.getText(), diasHosp, nivelUrgencia, hospitalizado,
+                    nomResponsable, rutResponsable, telefonoResponsable);
         }
 
         paciente.setCodigoFicha(codigoFicha);

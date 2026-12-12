@@ -62,7 +62,10 @@ public class PacienteDAOImpl implements PacienteDAO {
                             rs.getString("tramo_fonasa"),
                             diasHospitalizacion,
                             nivelUrgencia,
-                            hospitalizado
+                            hospitalizado,
+                            nomResponsable,
+                            rutResponsable,
+                            telefonoResponsable
                     );
                 } else {
                     paciente = new Isapre(
@@ -74,7 +77,10 @@ public class PacienteDAOImpl implements PacienteDAO {
                             rs.getString("nombre_isapre"),
                             diasHospitalizacion,
                             nivelUrgencia,
-                            hospitalizado
+                            hospitalizado,
+                            nomResponsable,
+                            rutResponsable,
+                            telefonoResponsable
                     );
                 }
 

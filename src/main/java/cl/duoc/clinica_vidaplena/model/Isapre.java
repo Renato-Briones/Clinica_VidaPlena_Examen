@@ -12,7 +12,7 @@ public class Isapre extends Paciente implements Hospitalizable {
     private boolean hospitalizado;
 
     public Isapre(String nombrePaciente, String apellidoPaciente, int anioNacimiento, double pesoKg,
-                  String tipoAtencion, String nombreIsapre, int diasHospitalizacion, String nivelUrgencia, boolean hospitalizado) {
+                  String tipoAtencion, String nombreIsapre, int diasHospitalizacion, String nivelUrgencia, boolean hospitalizado, String nomResponsable, String rutResponsable, int telefonoResponsable) {
         super(nombrePaciente, apellidoPaciente, anioNacimiento, pesoKg, tipoAtencion);
         setNombreIsapre(nombreIsapre);
         setDiasHospitalizacion(diasHospitalizacion);
