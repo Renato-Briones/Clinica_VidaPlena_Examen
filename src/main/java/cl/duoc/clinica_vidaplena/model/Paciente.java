@@ -133,7 +133,7 @@ public abstract class Paciente {
     }
 
     public void setRutResponsable(String rutResponsable) {
-        if (nomResponsable == null || nomResponsable.isBlank()) {
+        if (rutResponsable == null || rutResponsable.isBlank()) { // <-- aquí debería evaluar rutResponsable
             throw new IllegalArgumentException("El rut del responsable no puede estar vacío.");
         }
         this.rutResponsable = rutResponsable;
@@ -144,11 +144,12 @@ public abstract class Paciente {
     }
 
     public void setTelefonoResponsable(int telefonoResponsable) {
-        if (String.valueOf(telefonoResponsable).length() > 9) {
-            throw new IllegalArgumentException("El teléfono debe tener 9 dígitos.");
+        if (telefonoResponsable < 100_000_000 || telefonoResponsable > 999_999_999) {
+            throw new IllegalArgumentException("El teléfono debe ser un número positivo de 9 dígitos.");
         }
         this.telefonoResponsable = telefonoResponsable;
     }
+
 
     public abstract String getPrevision();
 

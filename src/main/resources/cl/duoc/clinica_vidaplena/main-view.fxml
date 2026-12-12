@@ -74,7 +74,7 @@
                                 <TextField fx:id="txtRutResponsable" promptText="12345678-9" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
                                 <Label text="Nombre Completo" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                                <TextField fx:id="txtNombreResponsable" promptText="Nombre y Apellido" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                <TextField fx:id="txtNomResponsable" promptText="Nombre y Apellido" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                         <Label text="Telefono" GridPane.rowIndex="2" />
                         <TextField fx:id="txtTelefonoResponsable" prefHeight="27.0" prefWidth="226.0" promptText="ej: 987654321" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                             </children>

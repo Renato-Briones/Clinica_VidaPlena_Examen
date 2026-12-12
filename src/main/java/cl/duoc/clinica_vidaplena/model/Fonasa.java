@@ -17,6 +17,9 @@ public class Fonasa extends Paciente implements Hospitalizable {
         setDiasHospitalizacion(diasHospitalizacion);
         setNivelUrgencia(nivelUrgencia);
         this.hospitalizado = hospitalizado;
+        setNomResponsable(nomResponsable);
+        setRutResponsable(rutResponsable);
+        setTelefonoResponsable(telefonoResponsable);
     }
 
     public String getTramoFonasa() {

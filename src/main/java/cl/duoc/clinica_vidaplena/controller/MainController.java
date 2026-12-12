@@ -63,8 +63,6 @@ public class MainController {
     @FXML private TableColumn<Paciente, String> colEstadoAtencion;
     @FXML private TableColumn<Paciente, String> colCosto;
     @FXML private TableColumn<Paciente, String> colNomResponsable;
-    @FXML private TableColumn<Paciente, String> colRutResponsable;
-    @FXML private TableColumn<Paciente, String> colTelefonoResponsable;
     @FXML private Label lblMensaje;
 
     /** Registro que se está editando; null cuando el formulario registra uno nuevo. */
@@ -153,6 +151,10 @@ public class MainController {
         cbTipoAtencion.setValue(seleccionado.getTipoAtencion());
         cbEstadoAtencion.setValue(seleccionado.getEstadoAtencion());
         cbEstadoAtencion.setDisable(false);
+
+        txtNomResponsable.setText(seleccionado.getNomResponsable());
+        txtRutResponsable.setText(seleccionado.getRutResponsable());
+        txtTelefonoResponsable.setText(String.valueOf(seleccionado.getTelefonoResponsable()));
 
         if (seleccionado instanceof Fonasa fonasa) {
             txtTramoFonasa.setText(fonasa.getTramoFonasa());
@@ -311,6 +313,10 @@ public class MainController {
         cbTipoAtencion.setValue(null);
         cbEstadoAtencion.setValue("Admitido");
         cbEstadoAtencion.setDisable(true); // Al crear siempre inicia en "Admitido"
+
+        txtNomResponsable.clear();
+        txtRutResponsable.clear();
+        txtTelefonoResponsable.clear();
 
         txtTramoFonasa.clear();
         txtNombreIsapre.clear();
