@@ -98,6 +98,22 @@ public class PacienteDAOImpl implements PacienteDAO {
         }
     }
 
+    private int contarPacientesPorResponsable(Connection conn, String rutResponsable, String excluirCodigoFicha) throws SQLException {
+        String sql = (excluirCodigoFicha == null)
+                ? "SELECT COUNT(*) FROM paciente WHERE rutresponsable = ?"
+                : "SELECT COUNT(*) FROM paciente WHERE rutresponsable = ? AND codigo_ficha <> ?";
+
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, rutResponsable.trim());
+            if (excluirCodigoFicha != null) {
+                ps.setString(2, excluirCodigoFicha.trim());
+            }
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? rs.getInt(1) : 0;
+            }
+        }
+    }
+
     @Override
     public void insertar(Paciente paciente) throws PersistenciaException {
         String sql = """
@@ -111,6 +127,11 @@ public class PacienteDAOImpl implements PacienteDAO {
 
         try (Connection conn = ConexionBD.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            int cantidadActual = contarPacientesPorResponsable(conn, paciente.getRutResponsable(), null);
+            if (cantidadActual >= 3) {
+                throw new PersistenciaException("El responsable ya tiene el máximo de 3 pacientes asignados.");
+            }
 
             if (paciente instanceof Fonasa fonasa) {
                 ps.setString(1, fonasa.getCodigoFicha());
@@ -171,6 +192,15 @@ public class PacienteDAOImpl implements PacienteDAO {
 
         try (Connection conn = ConexionBD.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            int cantidadActual = contarPacientesPorResponsable(
+                    conn,
+                    paciente.getRutResponsable(),
+                    paciente.getCodigoFicha()
+            );
+            if (cantidadActual >= 3) {
+                throw new PersistenciaException("El responsable ya tiene el máximo de 3 pacientes asignados.");
+            }
 
             if (paciente instanceof Fonasa fonasa) {
                 ps.setInt(1, PREVISION_FONASA);

@@ -133,7 +133,7 @@ public abstract class Paciente {
     }
 
     public void setRutResponsable(String rutResponsable) {
-        if (rutResponsable == null || rutResponsable.isBlank()) { // <-- aquí debería evaluar rutResponsable
+        if (rutResponsable == null || rutResponsable.isBlank()) {
             throw new IllegalArgumentException("El rut del responsable no puede estar vacío.");
         }
         this.rutResponsable = rutResponsable;
@@ -149,6 +149,7 @@ public abstract class Paciente {
         }
         this.telefonoResponsable = telefonoResponsable;
     }
+
 
 
     public abstract String getPrevision();
