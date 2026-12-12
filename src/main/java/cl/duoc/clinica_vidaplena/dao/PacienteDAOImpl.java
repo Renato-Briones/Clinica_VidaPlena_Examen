@@ -23,7 +23,8 @@ public class PacienteDAOImpl implements PacienteDAO {
                 SELECT codigo_ficha, id_prevision, nombre_paciente, apellido_paciente,
                        anio_nacimiento, peso_kg, tipo_atencion, estado_atencion,
                        tramo_fonasa, nombre_isapre, dias_hospitalizacion,
-                       nivel_urgencia, hospitalizado
+                       nivel_urgencia, hospitalizado,
+                       nomresponsable, rutresponsable, telefonoresponsable
                 FROM paciente
                 ORDER BY codigo_ficha
                 """;
@@ -45,6 +46,9 @@ public class PacienteDAOImpl implements PacienteDAO {
                 int diasHospitalizacion = rs.getInt("dias_hospitalizacion");
                 String nivelUrgencia = rs.getString("nivel_urgencia");
                 boolean hospitalizado = rs.getBoolean("hospitalizado");
+                String nomResponsable = rs.getString("nomresponsable");
+                String rutResponsable = rs.getString("rutresponsable");
+                int telefonoResponsable = rs.getInt("telefonoresponsable");
 
                 Paciente paciente;
 
@@ -76,6 +80,9 @@ public class PacienteDAOImpl implements PacienteDAO {
 
                 paciente.setCodigoFicha(codigoFicha);
                 paciente.setEstadoAtencion(estadoAtencion);
+                paciente.setNomResponsable(nomResponsable);
+                paciente.setRutResponsable(rutResponsable);
+                paciente.setTelefonoResponsable(telefonoResponsable);
                 lista.add(paciente);
             }
             return lista;
@@ -87,13 +94,13 @@ public class PacienteDAOImpl implements PacienteDAO {
 
     @Override
     public void insertar(Paciente paciente) throws PersistenciaException {
-        // Como codigo_ficha es un String (ej: CONSUL-01, PROCE-01, CIRUGIA-01), se incluye en el INSERT
         String sql = """
                 INSERT INTO paciente (codigo_ficha, id_prevision, nombre_paciente, apellido_paciente,
                                       anio_nacimiento, peso_kg, tipo_atencion, estado_atencion,
                                       tramo_fonasa, nombre_isapre, dias_hospitalizacion,
-                                      nivel_urgencia, hospitalizado)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                      nivel_urgencia, hospitalizado,
+                                      nomresponsable, rutresponsable, telefonoresponsable)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """;
 
         try (Connection conn = ConexionBD.getConnection();
@@ -113,6 +120,9 @@ public class PacienteDAOImpl implements PacienteDAO {
                 ps.setInt(11, fonasa.getDiasHospitalizacion());
                 ps.setString(12, fonasa.getNivelUrgencia());
                 ps.setBoolean(13, fonasa.isHospitalizado());
+                ps.setString(14, fonasa.getNomResponsable());
+                ps.setString(15, fonasa.getRutResponsable());
+                ps.setInt(16, fonasa.getTelefonoResponsable());
             } else if (paciente instanceof Isapre isapre) {
                 ps.setString(1, isapre.getCodigoFicha());
                 ps.setInt(2, PREVISION_ISAPRE);
@@ -127,6 +137,9 @@ public class PacienteDAOImpl implements PacienteDAO {
                 ps.setInt(11, isapre.getDiasHospitalizacion());
                 ps.setString(12, isapre.getNivelUrgencia());
                 ps.setBoolean(13, isapre.isHospitalizado());
+                ps.setString(14, isapre.getNomResponsable());
+                ps.setString(15, isapre.getRutResponsable());
+                ps.setInt(16, isapre.getTelefonoResponsable());
             } else {
                 throw new PersistenciaException("Tipo de previsión de paciente no soportado.");
             }
@@ -145,7 +158,8 @@ public class PacienteDAOImpl implements PacienteDAO {
                 SET id_prevision = ?, nombre_paciente = ?, apellido_paciente = ?,
                     anio_nacimiento = ?, peso_kg = ?, tipo_atencion = ?, estado_atencion = ?,
                     tramo_fonasa = ?, nombre_isapre = ?, dias_hospitalizacion = ?,
-                    nivel_urgencia = ?, hospitalizado = ?
+                    nivel_urgencia = ?, hospitalizado = ?,
+                    nomresponsable = ?, rutresponsable = ?, telefonoresponsable = ?
                 WHERE codigo_ficha = ?
                 """;
 
@@ -165,6 +179,9 @@ public class PacienteDAOImpl implements PacienteDAO {
                 ps.setInt(10, fonasa.getDiasHospitalizacion());
                 ps.setString(11, fonasa.getNivelUrgencia());
                 ps.setBoolean(12, fonasa.isHospitalizado());
+                ps.setString(13, fonasa.getNomResponsable());
+                ps.setString(14, fonasa.getRutResponsable());
+                ps.setInt(15, fonasa.getTelefonoResponsable());
             } else if (paciente instanceof Isapre isapre) {
                 ps.setInt(1, PREVISION_ISAPRE);
                 ps.setString(2, isapre.getNombrePaciente());
@@ -178,11 +195,14 @@ public class PacienteDAOImpl implements PacienteDAO {
                 ps.setInt(10, isapre.getDiasHospitalizacion());
                 ps.setString(11, isapre.getNivelUrgencia());
                 ps.setBoolean(12, isapre.isHospitalizado());
+                ps.setString(13, isapre.getNomResponsable());
+                ps.setString(14, isapre.getRutResponsable());
+                ps.setInt(15, isapre.getTelefonoResponsable());
             } else {
                 throw new PersistenciaException("Tipo de previsión de paciente no soportado.");
             }
 
-            ps.setString(13, paciente.getCodigoFicha());
+            ps.setString(16, paciente.getCodigoFicha());
             ps.executeUpdate();
 
         } catch (SQLException e) {

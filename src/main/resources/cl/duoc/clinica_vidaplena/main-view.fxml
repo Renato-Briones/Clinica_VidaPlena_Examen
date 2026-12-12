@@ -75,13 +75,16 @@
 
                                 <Label text="Nombre Completo" GridPane.columnIndex="0" GridPane.rowIndex="1" />
                                 <TextField fx:id="txtNombreResponsable" promptText="Nombre y Apellido" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label text="Telefono" GridPane.rowIndex="2" />
+                        <TextField fx:id="txtTelefonoResponsable" prefHeight="27.0" prefWidth="226.0" promptText="ej: 987654321" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                             </children>
                             <rowConstraints>
                                 <RowConstraints /><RowConstraints />
+                        <RowConstraints />
                             </rowConstraints>
                         </GridPane>
 
-                        <Separator />
+                                    <Separator />
                         <Label style="-fx-font-weight: bold;" text="Datos según previsión" />
                         <GridPane hgap="10" vgap="5">
                             <columnConstraints>

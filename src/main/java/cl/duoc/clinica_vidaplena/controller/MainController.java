@@ -39,6 +39,9 @@ public class MainController {
     @FXML private TextField txtPesoKg;
     @FXML private ComboBox<String> cbTipoAtencion;
     @FXML private ComboBox<String> cbEstadoAtencion;
+    @FXML private TextField txtNomResponsable;
+    @FXML private TextField txtRutResponsable;
+    @FXML private TextField txtTelefonoResponsable;
 
     // Campos específicos de previsión y hospitalización
     @FXML private TextField txtTramoFonasa;
@@ -59,7 +62,9 @@ public class MainController {
     @FXML private TableColumn<Paciente, String> colTipoAtencion;
     @FXML private TableColumn<Paciente, String> colEstadoAtencion;
     @FXML private TableColumn<Paciente, String> colCosto;
-
+    @FXML private TableColumn<Paciente, String> colNomResponsable;
+    @FXML private TableColumn<Paciente, String> colRutResponsable;
+    @FXML private TableColumn<Paciente, String> colTelefonoResponsable;
     @FXML private Label lblMensaje;
 
     /** Registro que se está editando; null cuando el formulario registra uno nuevo. */
@@ -83,8 +88,15 @@ public class MainController {
         colPesoKg.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getPesoKg()));
         colTipoAtencion.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTipoAtencion()));
         colEstadoAtencion.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEstadoAtencion()));
+        colNomResponsable.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNomResponsable()));
+        colRutResponsable.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getRutResponsable()));
+        colTelefonoResponsable.setCellValueFactory(c -> {
+            int fono = c.getValue().getTelefonoResponsable();
+            return new SimpleStringProperty(fono == 0 ? "" : String.valueOf(fono));
+        });
         colCosto.setCellValueFactory(c ->
                 new SimpleStringProperty(formatearCosto(c.getValue().calcularCostoEstimado())));
+
 
         tabla.setPlaceholder(new Label("No hay pacientes registrados para mostrar."));
 
