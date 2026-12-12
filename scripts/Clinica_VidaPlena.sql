@@ -30,7 +30,7 @@ CREATE TABLE paciente (
                           estado_atencion       VARCHAR(30)   NOT NULL DEFAULT 'Admitido',
                           nomresponsable       VARCHAR(80)   NOT NULL,
                           rutresponsable       VARCHAR(15)   NOT NULL,
-                          #telefonoresponsable  INT           NOT NULL,
+                          telefonoresponsable  INT           NOT NULL,
                           tramo_fonasa          VARCHAR(10)   NULL,
                           nombre_isapre         VARCHAR(80)   NULL,
                           dias_hospitalizacion  INT           NOT NULL DEFAULT 0,
