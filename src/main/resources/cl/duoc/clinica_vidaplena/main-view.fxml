@@ -36,7 +36,7 @@
                                 <ComboBox fx:id="cbPrevision" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
                                 <Label text="Código Ficha" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                                <TextField fx:id="txtCodigoFicha" prefHeight="27.0" prefWidth="242.0" promptText="ej: CONSUL/PROCE/CIRUGIA-01" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                <TextField fx:id="txtCodigoFicha" prefHeight="27.0" prefWidth="242.0" promptText="ej: CON/PRO/CIRUGIA-01" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
                                 <Label text="Nombre" GridPane.columnIndex="0" GridPane.rowIndex="2" />
                                 <TextField fx:id="txtNombrePaciente" promptText="Inserte nombre" GridPane.columnIndex="1" GridPane.rowIndex="2" />
